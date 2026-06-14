@@ -9,56 +9,31 @@
 <meta name="theme-color" content="#0f0f11">
 <title>語言朗讀 · LangReader</title>
 <style>
-:root {
-  --bg: #0f0f11;
-  --surface: #1a1a1f;
-  --surface2: #242428;
-  --border: rgba(255,255,255,0.08);
-  --text: #f0eff4;
-  --muted: rgba(240,239,244,0.45);
-  --dim: rgba(240,239,244,0.18);
-  --accent: #8b7fff;
-  --accent-dim: rgba(139,127,255,0.13);
-  --accent-border: rgba(139,127,255,0.38);
-  --safe-top: env(safe-area-inset-top, 0px);
-  --safe-bot: env(safe-area-inset-bottom, 0px);
-}
+:root{--bg:#0f0f11;--surface:#1a1a1f;--surface2:#242428;--border:rgba(255,255,255,0.08);--text:#f0eff4;--muted:rgba(240,239,244,0.45);--dim:rgba(240,239,244,0.18);--accent:#8b7fff;--accent-dim:rgba(139,127,255,0.13);--accent-border:rgba(139,127,255,0.38);--safe-top:env(safe-area-inset-top,0px);--safe-bot:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,'Hiragino Sans','Hiragino Kaku Gothic ProN',sans-serif;overflow:hidden}
 #app{display:flex;flex-direction:column;height:100dvh}
-
-/* Topbar */
 #topbar{padding:calc(var(--safe-top) + 14px) 16px 13px;background:var(--bg);border-bottom:0.5px solid var(--border);flex-shrink:0;display:flex;align-items:center;gap:10px}
 #topbar h1{font-size:17px;font-weight:600;letter-spacing:-0.3px;flex:1}
 #topbar h1 em{color:var(--accent);font-style:normal}
-
-/* Tabs */
 #tabs{display:flex;background:var(--bg);border-bottom:0.5px solid var(--border);flex-shrink:0}
 .tab{flex:1;padding:10px 4px;text-align:center;font-size:13px;color:var(--muted);border-bottom:2px solid transparent;cursor:pointer;transition:all 0.15s;user-select:none}
 .tab.on{color:var(--accent);border-color:var(--accent);font-weight:500}
-
-/* Views */
 #views{flex:1;overflow:hidden;position:relative}
 .view{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:none}
 .view.on{display:block}
-
-/* ── READ VIEW ── */
-#sentences-list{padding:10px 12px calc(var(--safe-bot) + 128px)}
+#sentences-list{padding:10px 12px calc(var(--safe-bot) + 120px)}
 .sec-head{font-size:11px;color:var(--dim);letter-spacing:.06em;padding:16px 6px 6px;text-transform:uppercase}
-.sent{padding:11px 14px;border-radius:12px;margin-bottom:4px;cursor:pointer;transition:all .12s;line-height:1.65;border:0.5px solid transparent}
-.sent .pri{font-size:16px;color:var(--muted);display:block}
-.sent .sec{font-size:13px;color:var(--dim);display:block;margin-top:2px}
-.sent.done .pri{color:var(--dim)}
-.sent.done .sec{color:rgba(240,239,244,.1)}
-.sent.active{background:var(--accent-dim);border-color:var(--accent-border)}
-.sent.active .pri{color:var(--text);font-size:18px;font-weight:500}
-.sent.active .sec{color:rgba(240,239,244,.5);font-size:14px}
-
-/* Player */
+.seg-block{padding:11px 14px;border-radius:12px;margin-bottom:4px;cursor:pointer;transition:all .12s;line-height:1.65;border:0.5px solid transparent}
+.seg-block .txt{font-size:16px;color:var(--muted);display:block}
+.seg-block .lang-tag{font-size:11px;color:var(--dim);display:block;margin-top:2px}
+.seg-block.done .txt{color:var(--dim)}
+.seg-block.done .lang-tag{color:rgba(240,239,244,.1)}
+.seg-block.active{background:var(--accent-dim);border-color:var(--accent-border)}
+.seg-block.active .txt{color:var(--text);font-size:18px;font-weight:500}
+.seg-block.active .lang-tag{color:rgba(240,239,244,.5);font-size:12px}
 #player{position:fixed;bottom:0;left:0;right:0;padding:12px 16px calc(var(--safe-bot) + 10px);background:rgba(26,26,31,0.97);border-top:0.5px solid var(--border);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
-.pills{display:flex;gap:6px;margin-bottom:10px}
-.pill{flex:1;padding:7px 4px;border-radius:9px;text-align:center;font-size:13px;font-weight:500;border:0.5px solid var(--border);background:var(--surface2);color:var(--muted);cursor:pointer;user-select:none;transition:all .12s}
-.pill.on{background:var(--accent-dim);color:var(--accent);border-color:var(--accent-border)}
+.now-playing{font-size:12px;color:var(--muted);margin-bottom:8px;min-height:18px;text-align:center;letter-spacing:.01em}
 .pcontrols{display:flex;align-items:center;gap:8px}
 .cbtn{width:44px;height:44px;border-radius:12px;border:0.5px solid var(--border);background:var(--surface2);color:var(--text);font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;transition:opacity .1s;flex-shrink:0}
 .cbtn:active{opacity:.6}
@@ -67,12 +42,12 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-
 .spd-wrap input[type=range]{flex:1;-webkit-appearance:none;height:3px;background:var(--border);border-radius:2px;outline:none}
 .spd-wrap input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--accent);border:2.5px solid var(--bg)}
 .spd-lbl{font-size:12px;color:var(--muted);min-width:30px;text-align:right}
-
-/* ── TEXT VIEW ── */
 #text-view{padding:16px 14px calc(var(--safe-bot) + 20px)}
 .view-title{font-size:15px;font-weight:600;margin-bottom:4px}
 .view-sub{font-size:13px;color:var(--muted);margin-bottom:14px;line-height:1.55}
-#text-input{width:100%;min-height:220px;max-height:38vh;background:var(--surface);border:0.5px solid var(--border);border-radius:12px;padding:14px;font-size:14px;color:var(--text);font-family:inherit;resize:none;outline:none;line-height:1.65;transition:border-color .15s}
+.fmt-hint{background:var(--surface);border:0.5px solid var(--border);border-radius:10px;padding:12px 14px;font-size:13px;color:var(--muted);margin-bottom:14px;line-height:1.6}
+.fmt-hint code{color:var(--accent);font-family:monospace;font-size:12px}
+#text-input{width:100%;min-height:200px;max-height:36vh;background:var(--surface);border:0.5px solid var(--border);border-radius:12px;padding:14px;font-size:14px;color:var(--text);font-family:inherit;resize:none;outline:none;line-height:1.65;transition:border-color .15s}
 #text-input:focus{border-color:var(--accent-border)}
 .load-btn{width:100%;margin-top:11px;padding:14px;background:var(--accent);color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:600;cursor:pointer;letter-spacing:-.2px}
 .load-btn:active{opacity:.85}
@@ -83,8 +58,6 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-
 .sprev{flex:1;font-size:14px;color:var(--muted);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .sdel{font-size:16px;color:var(--dim);padding:4px 2px;cursor:pointer}
 .empty-saved{font-size:13px;color:var(--dim);padding:8px 4px}
-
-/* ── SETTINGS VIEW ── */
 #settings-view{padding:16px 14px calc(var(--safe-bot) + 20px)}
 .sg{margin-bottom:22px}
 .sg-title{font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px;padding:0 2px}
@@ -94,14 +67,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-
 .slabel{flex:1}
 .slabel span{display:block;font-size:15px}
 .slabel small{font-size:12px;color:var(--muted)}
-.srow select{background:var(--surface2);border:0.5px solid var(--border);border-radius:8px;padding:6px 10px;color:var(--text);font-size:14px;outline:none;max-width:150px}
-.how-box{background:var(--surface);border:0.5px solid var(--border);border-radius:12px;padding:15px;font-size:14px;color:var(--muted);line-height:1.7}
-.how-box strong{color:var(--text);display:block;margin-bottom:4px}
-.how-step{display:flex;gap:10px;margin-bottom:10px}
-.how-step:last-child{margin-bottom:0}
-.step-num{width:22px;height:22px;border-radius:50%;background:var(--accent-dim);color:var(--accent);font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
-
-/* Toast */
+.srow select{background:var(--surface2);border:0.5px solid var(--border);border-radius:8px;padding:6px 10px;color:var(--text);font-size:14px;outline:none;max-width:160px}
 #toast{position:fixed;bottom:calc(var(--safe-bot) + 96px);left:50%;transform:translateX(-50%) translateY(8px);background:var(--surface2);color:var(--text);padding:10px 20px;border-radius:20px;font-size:14px;border:0.5px solid var(--border);opacity:0;transition:all .2s;pointer-events:none;white-space:nowrap;z-index:999}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
@@ -117,16 +83,18 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-
     <div class="tab" id="tab-settings" onclick="showTab('settings')">設定 Settings</div>
   </div>
   <div id="views">
-
-    <!-- READ -->
     <div class="view on" id="read-view">
       <div id="sentences-list"></div>
     </div>
-
-    <!-- TEXT -->
     <div class="view" id="text-view">
       <p class="view-title">文本管理 · Text Manager</p>
-      <p class="view-sub">貼上對照文本，每行用兩個空格隔開中文和日／英文。<br>Paste bilingual text — two spaces between languages per line.</p>
+      <p class="view-sub">每行一個片段，用兩個空格分隔不同語言。系統會自動偵測語言並按順序全部念出。</p>
+      <div class="fmt-hint">
+        格式範例：<br>
+        <code>我今天放假。  今日は休み。</code><br>
+        <code>Today is a holiday.  我今天放假。  今日は休み。</code><br>
+        有幾段就念幾段，順序照你貼的來。
+      </div>
       <textarea id="text-input" placeholder="貼上文本... Paste text here..."></textarea>
       <button class="load-btn" onclick="loadAndParse()">✓ 載入並朗讀 · Load & Play</button>
       <div class="saved-sec">
@@ -134,8 +102,6 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-
         <div id="saved-list"></div>
       </div>
     </div>
-
-    <!-- SETTINGS -->
     <div class="view" id="settings-view">
       <div class="sg">
         <div class="sg-title">語音選擇 · Voice</div>
@@ -155,28 +121,21 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-
         </div>
       </div>
       <div class="sg">
-        <div class="sg-title">存成書籤 · Bookmark</div>
-        <div class="how-box">
-          <strong>在 iPhone Safari 存書籤</strong>
-          <div class="how-step"><div class="step-num">1</div><span>點底部工具列的 <strong>分享</strong> 按鈕（方形加箭頭）</span></div>
-          <div class="how-step"><div class="step-num">2</div><span>選「<strong>加入書籤</strong>」，取名「語言朗讀」</span></div>
-          <div class="how-step"><div class="step-num">3</div><span>下次從書籤打開，你的文本和設定都會自動記住 ✓</span></div>
+        <div class="sg-title">關於 · About</div>
+        <div class="scard">
+          <div class="srow">
+            <div class="slabel"><span style="font-size:13px;color:var(--muted);line-height:1.6">文本裡有幾個片段就念幾個，語言自動偵測。每行用兩個空格隔開不同語言片段。</span></div>
+          </div>
         </div>
       </div>
     </div>
   </div>
-
-  <!-- PLAYER -->
   <div id="player">
-    <div class="pills">
-      <div class="pill on" id="pill-ja" onclick="setLang('ja')">🇯🇵 日文</div>
-      <div class="pill" id="pill-zh" onclick="setLang('zh')">🇹🇼 中文</div>
-      <div class="pill" id="pill-en" onclick="setLang('en')">🇺🇸 英文</div>
-    </div>
+    <div class="now-playing" id="now-playing"></div>
     <div class="pcontrols">
-      <div class="cbtn" onclick="prevSent()">⏮</div>
+      <div class="cbtn" onclick="prevSeg()">⏮</div>
       <div class="cbtn" id="playbtn" onclick="togglePlay()">▶</div>
-      <div class="cbtn" onclick="nextSent()">⏭</div>
+      <div class="cbtn" onclick="nextSeg()">⏭</div>
       <div class="spd-wrap">
         <input type="range" id="spd" min="0.5" max="2" step="0.1" value="0.9" oninput="onSpeed(this.value)">
         <span class="spd-lbl" id="spd-lbl">0.9×</span>
@@ -223,89 +182,90 @@ const DEFAULT = `🌅 第一段：我的早晨儀式 (Morning Routine)
 保佑我可以在35歲之前賺到2千萬。  35歳までに2千万を稼げますように。
 謝謝親愛的父。  愛する天の父よ、感謝します。`;
 
-let sents=[], idx=-1, playing=false, lang='ja', spd=0.9;
+// Each "segment" = one speakable unit (one language chunk)
+let segments=[], idx=-1, playing=false, spd=0.9;
 
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const load=(k,d)=>{try{const v=localStorage.getItem(k);return v!==null?JSON.parse(v):d}catch(e){return d}};
+
+const LANG_NAMES={'ja':'🇯🇵 日文','zh':'🇹🇼 中文','en':'🇺🇸 英文'};
 
 function detLang(t){
   if(/[\u3040-\u309F\u30A0-\u30FF]/.test(t)) return 'ja';
   if(/[a-zA-Z]{3,}/.test(t)) return 'en';
   return 'zh';
 }
+function langCode(l){return l==='ja'?'ja-JP':l==='en'?'en-US':'zh-TW';}
+function getVoice(l){
+  const uri=load('v-'+l,'');
+  const vs=speechSynthesis.getVoices();
+  if(uri){const v=vs.find(x=>x.voiceURI===uri);if(v)return v;}
+  const prefix=l==='ja'?'ja':l==='en'?'en':'zh';
+  return vs.find(v=>v.lang.startsWith(prefix))||null;
+}
 
 function parse(raw){
   const out=[];
   for(const line of raw.split('\n').map(l=>l.trim()).filter(l=>l)){
-    if(/^[🌅☀️🌃✨💡📖#]/.test(line)||line.length<3){
-      out.push({type:'s',text:line.replace(/[🌅☀️🌃✨💡📖]/g,'').trim()});
+    if(/^[🌅☀️🌃✨💡📖#]/.test(line)||line.length<2){
+      out.push({type:'section',text:line.replace(/[🌅☀️🌃✨💡📖]/g,'').trim()});
       continue;
     }
     const parts=line.split(/\s{2,}/).map(p=>p.trim()).filter(p=>p);
     if(!parts.length) continue;
-    out.push({type:'l',segs:parts.map(p=>({text:p,lang:detLang(p)}))});
+    // Each part becomes its own segment in order
+    parts.forEach(p=>{
+      out.push({type:'seg',text:p,lang:detLang(p)});
+    });
   }
   return out;
 }
 
-function getDisplay(s){
-  const pri=s.segs.find(x=>x.lang===lang)||s.segs[0];
-  const sec=s.segs.find(x=>x.lang!==lang);
-  return {pri:pri.text, sec:sec?sec.text:''};
-}
-function getSpeak(s){
-  const seg=s.segs.find(x=>x.lang===lang);
-  return seg?seg.text:null;
-}
-function langCode(){return lang==='ja'?'ja-JP':lang==='en'?'en-US':'zh-TW';}
-
 function render(){
   const el=document.getElementById('sentences-list');
   el.innerHTML='';
-  sents.forEach((s,i)=>{
-    if(s.type==='s'){
+  let lastWasSection=false;
+  segments.forEach((s,i)=>{
+    if(s.type==='section'){
       const d=document.createElement('div');
-      d.className='sec-head';d.textContent=s.text;el.appendChild(d);return;
+      d.className='sec-head';
+      d.textContent=s.text;
+      el.appendChild(d);
+      lastWasSection=true;
+      return;
     }
     const d=document.createElement('div');
-    const {pri,sec}=getDisplay(s);
-    d.className='sent'+(i<idx?' done':'')+(i===idx?' active':'');
+    d.className='seg-block'+(i<idx?' done':'')+(i===idx?' active':'');
     d.id='s'+i;
-    d.innerHTML=`<span class="pri">${pri}</span><span class="sec">${sec}</span>`;
+    d.innerHTML=`<span class="txt">${s.text}</span><span class="lang-tag">${LANG_NAMES[s.lang]||s.lang}</span>`;
     d.onclick=()=>jumpTo(i);
     el.appendChild(d);
+    lastWasSection=false;
   });
 }
 
 function hl(){
-  sents.forEach((_,i)=>{
+  segments.forEach((_,i)=>{
     const el=document.getElementById('s'+i);
     if(!el)return;
-    el.className='sent'+(i<idx?' done':'')+(i===idx?' active':'');
+    el.className='seg-block'+(i<idx?' done':'')+(i===idx?' active':'');
   });
   const a=document.getElementById('s'+idx);
   if(a) a.scrollIntoView({behavior:'smooth',block:'center'});
   save('idx',idx);
-}
-
-function getVoice(){
-  const uri=load('v-'+lang,'');
-  const vs=speechSynthesis.getVoices();
-  if(uri){const v=vs.find(x=>x.voiceURI===uri);if(v)return v;}
-  const prefix=lang==='ja'?'ja':lang==='en'?'en':'zh';
-  return vs.find(v=>v.lang.startsWith(prefix))||null;
+  // Update now playing
+  const s=segments[idx];
+  document.getElementById('now-playing').textContent=s?`${LANG_NAMES[s.lang]||''} 第 ${idx+1} 段`:'';
 }
 
 function playFrom(i){
-  if(i>=sents.length){stopAll();return;}
-  const s=sents[i];
-  if(s.type==='s'){playFrom(i+1);return;}
-  const txt=getSpeak(s);
-  if(!txt){playFrom(i+1);return;}
+  if(i>=segments.length){stopAll();return;}
+  const s=segments[i];
+  if(s.type==='section'){playFrom(i+1);return;}
   idx=i; hl();
-  const u=new SpeechSynthesisUtterance(txt);
-  u.lang=langCode(); u.rate=spd;
-  const v=getVoice(); if(v) u.voice=v;
+  const u=new SpeechSynthesisUtterance(s.text);
+  u.lang=langCode(s.lang); u.rate=spd;
+  const v=getVoice(s.lang); if(v) u.voice=v;
   u.onend=()=>{if(playing)playFrom(idx+1);};
   u.onerror=()=>{if(playing)playFrom(idx+1);};
   speechSynthesis.speak(u);
@@ -326,32 +286,26 @@ function togglePlay(){
 function stopAll(){
   playing=false; speechSynthesis.cancel(); idx=-1;
   document.getElementById('playbtn').textContent='▶';
+  document.getElementById('now-playing').textContent='';
   render();
 }
 
-function prevSent(){
+function prevSeg(){
   stopAll();
   let i=(idx<=0?0:idx)-1;
-  while(i>0&&sents[i]?.type==='s') i--;
-  if(i>=0&&sents[i]?.type==='l'){idx=i;playing=true;document.getElementById('playbtn').textContent='⏸';playFrom(i);}
+  while(i>0&&segments[i]?.type==='section') i--;
+  if(i>=0&&segments[i]?.type==='seg'){idx=i;playing=true;document.getElementById('playbtn').textContent='⏸';playFrom(i);}
 }
-function nextSent(){
+function nextSeg(){
   stopAll();
   let i=idx+1;
-  while(i<sents.length&&sents[i]?.type==='s') i++;
-  if(i<sents.length){idx=i;playing=true;document.getElementById('playbtn').textContent='⏸';playFrom(i);}
+  while(i<segments.length&&segments[i]?.type==='section') i++;
+  if(i<segments.length){idx=i;playing=true;document.getElementById('playbtn').textContent='⏸';playFrom(i);}
 }
 function jumpTo(i){
   stopAll(); idx=i; playing=true;
   document.getElementById('playbtn').textContent='⏸';
   playFrom(i);
-}
-
-function setLang(l){
-  lang=l;
-  document.querySelectorAll('.pill').forEach(p=>p.classList.remove('on'));
-  document.getElementById('pill-'+l).classList.add('on');
-  stopAll(); save('lang',l); render();
 }
 
 function onSpeed(v){
@@ -372,13 +326,13 @@ let toastT;
 function toast(msg){
   const el=document.getElementById('toast');
   el.textContent=msg; el.classList.add('show');
-  clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),2000);
+  clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),2200);
 }
 
 function loadAndParse(){
   const raw=document.getElementById('text-input').value.trim();
   if(!raw){toast('請貼上文本 Please paste text');return;}
-  sents=parse(raw); idx=-1;
+  segments=parse(raw); idx=-1;
   save('lastText',raw); saveToList(raw);
   render(); showTab('read'); toast('✓ 載入成功 Loaded!');
 }
@@ -432,16 +386,12 @@ function savePref(){
 }
 
 function init(){
-  lang=load('lang','ja');
   spd=load('spd',0.9);
   document.getElementById('spd').value=spd;
   document.getElementById('spd-lbl').textContent=spd.toFixed(1)+'×';
-  document.querySelectorAll('.pill').forEach(p=>p.classList.remove('on'));
-  document.getElementById('pill-'+lang).classList.add('on');
-
   const lastText=load('lastText',DEFAULT);
   document.getElementById('text-input').value=lastText;
-  sents=parse(lastText);
+  segments=parse(lastText);
   idx=load('idx',-1);
   render(); renderSaved();
   speechSynthesis.onvoiceschanged=fillVoices;
